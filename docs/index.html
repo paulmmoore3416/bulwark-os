@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulwark OS · Fortified AI Infrastructure</title>
+<meta name="description" content="Bulwark OS is a hardened, Debian-based server distribution for self-hosted AI: sealed model runtimes, default-deny networking, model provenance and a keyboard-driven operator console.">
+<meta property="og:title" content="Bulwark OS · Fortified AI Infrastructure">
+<meta property="og:description" content="The hardened server OS for self-hosted AI. From one mini PC to a GPU fleet.">
+<meta property="og:image" content="https://paulmmoore3416.github.io/bulwark-os/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/bulwark.svg" alt="" width="28" height="28"><span>BULWARK<b>OS</b></span></a>
+  <nav>
+    <a href="#platform">Platform</a>
+    <a href="#security">Security</a>
+    <a href="#ai">AI</a>
+    <a href="#command">Command</a>
+    <a href="#defense">Defense</a>
+    <a href="#assistant">Assistant</a>
+    <a href="#companion">Companion</a>
+    <a href="#look">Look</a>
+    <a href="#tiers">Tiers</a>
+    <a href="#roadmap">Roadmap</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="dot"></span> v0.1 "Rampart" · alpha</p>
+    <h1>Your AI is only as safe as the server it runs on.</h1>
+    <p class="lede">Bulwark OS is a hardened, Debian-based server distribution built for self-hosted AI, from a single mini PC to a GPU fleet. Models are admitted, not downloaded. Runtimes are sealed. The network is closed until you open it.</p>
+    <div class="cta">
+      <a class="btn" href="#platform">Explore the platform</a>
+      <a class="btn ghost" href="#security">See the defenses</a>
+    </div>
+  </div>
+  <div class="term shot"><img src="assets/screens/home.png" alt="Bulwark Command home dashboard" loading="lazy"></div>
+</section>
+
+<section class="stats">
+  <div><b>0</b><span>public listeners<br>out of the box</span></div>
+  <div><b>0</b><span>bytes of egress allowed<br>from model runtimes</span></div>
+  <div><b>100%</b><span>of models hash-pinned<br>before they can run</span></div>
+  <div><b>1</b><span>command to connect<br>an AI agent</span></div>
+</section>
+
+<section id="platform" class="block">
+  <p class="kicker">The platform</p>
+  <h2>Built for running AI, not adapted to it.</h2>
+  <p class="sub">General-purpose server distros treat model weights as files and inference engines as apps. Bulwark treats both as untrusted code, and builds the whole OS around containing them.</p>
+  <div class="grid">
+    <article><h3><em>01</em> Fortified boot</h3><p>Kernel lockdown, AppArmor and memory-safety flags from the first instruction. Secure Boot with project keys, a TPM-sealed disk and a verified read-only root are next.</p></article>
+    <article><h3><em>02</em> Model provenance</h3><p>Only GGUF and safetensors are admitted. Pickle, the format that runs code on load, is refused. Every model is SHA-256 pinned and re-verified before each serve.</p></article>
+    <article><h3><em>03</em> Sealed runtimes</h3><p>Inference runs as a throwaway user with zero capabilities, read-only weights, a seccomp filter, GPU-only device access and no network egress.</p></article>
+    <article><h3><em>04</em> Default-deny network</h3><p>nftables drops all inbound traffic. Ports open one at a time, on purpose. Admin access goes through a WireGuard tunnel.</p></article>
+    <article><h3><em>05</em> Total audit</h3><p>auditd watches models, policy, identity, firewall and kernel modules. Next: a hash-chained prompt and response ledger for compliance.</p></article>
+    <article><h3><em>06</em> Operator console</h3><p>A keyboard-driven tiling desktop on the node's own screen, with live security posture in the bar. Or run fully headless with the TUI and Cockpit.</p></article>
+    <article><h3><em>07</em> Hardware-aware tiers</h3><p>The same OS scales from a CPU-only mini PC to multi-GPU enterprise nodes, picking runtimes and quantization to fit the hardware.</p></article>
+    <article><h3><em>08</em> Reproducible builds</h3><p>The whole image builds inside a container from a declarative tree. It is tested in a sealed VM with no network, no shared folders and a throwaway disk.</p></article>
+  </div>
+</section>
+
+<section id="security" class="block alt">
+  <p class="kicker">Defense in depth</p>
+  <h2>Six walls between an attacker and your model.</h2>
+  <div class="stack">
+    <div class="layer l6"><span>Operators &amp; agents</span><small>Agents run as the operator; sudo always asks · approvals for privileged actions</small></div>
+    <div class="layer l5"><span>Gateway</span><small>One authenticated API · quotas · OIDC / mTLS · prompt firewall <i>planned</i></small></div>
+    <div class="layer l4"><span>Sealed runtimes</span><small>DynamicUser · no caps · loopback only · egress denied · read-only weights</small></div>
+    <div class="layer l3"><span>Model registry</span><small>Format allowlist · SHA-256 pins · tamper detection · audit watch</small></div>
+    <div class="layer l2"><span>Hardened kernel</span><small>Lockdown · AppArmor · sysctl hardening · module blocklist · nftables default-deny</small></div>
+    <div class="layer l1"><span>Fortified boot</span><small>Memory-init flags · Secure Boot, TPM2 LUKS, dm-verity <i>next</i></small></div>
+  </div>
+  <table class="compare">
+    <thead><tr><th></th><th>Typical AI server</th><th>Bulwark OS</th></tr></thead>
+    <tbody>
+      <tr><td>Model formats</td><td>Anything, including pickle that executes on load</td><td>GGUF / safetensors only, hash-pinned</td></tr>
+      <tr><td>Inference network</td><td>Bound to 0.0.0.0, full internet access</td><td>Loopback only, egress denied by the kernel</td></tr>
+      <tr><td>Runtime identity</td><td>root or a long-lived service account</td><td>Ephemeral user, zero capabilities</td></tr>
+      <tr><td>Inbound firewall</td><td>Often disabled</td><td>Default-deny, ports opened explicitly</td></tr>
+      <tr><td>Admin access</td><td>SSH with passwords on the internet</td><td>WireGuard tunnel, keys only, off by default</td></tr>
+      <tr><td>Tamper evidence</td><td>None</td><td>auditd watches on models and policy</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="ai" class="block">
+  <p class="kicker">AI connect</p>
+  <h2>Bring your agents. Keep your keys.</h2>
+  <div class="split">
+    <div>
+      <p class="sub left">One command installs an AI coding agent in user scope and hands it the <b>Bulwark operator skill</b>, a rulebook that teaches it to run the node without breaking the security invariants.</p>
+      <ul class="checks">
+        <li>Claude Code, opencode, Codex and Gemini CLI</li>
+        <li>Local-first: agents point at the on-box sandboxed model</li>
+        <li>Cloud provider keys sealed with systemd-creds (TPM-bound)</li>
+        <li>Off-node providers are flagged: you see when data would leave</li>
+        <li>Agents never get root; sudo still asks the operator</li>
+      </ul>
+    </div>
+    <div class="term shot"><img src="assets/screens/sec.png" alt="Security Center" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="command" class="block">
+  <p class="kicker">Bulwark Command</p>
+  <h2>One home screen. Everything gets done from here.</h2>
+  <p class="sub">The desktop opens on a live control surface: system metrics, network, messages, a real terminal, and a chat box linked to your local model and your memory. Ask it to email someone, set up a meeting or open a port, and it drafts the action for your two approvals. It never listens on the network.</p>
+  <figure class="shot"><img src="assets/screens/home.png" alt="Bulwark Command home dashboard with metrics, assistant chat, terminal, messages and network panels" loading="lazy"></figure>
+</section>
+
+<section id="defense" class="block alt">
+  <p class="kicker">Security &amp; monitoring center</p>
+  <h2>Defenses that update themselves every day.</h2>
+  <p class="sub">Every day the node pulls fresh threat intelligence and signatures. It drops known-hostile networks in both directions, so compromised software can't call home, and reports what it caught.</p>
+  <div class="grid three">
+    <article><h3>Threat-intel firewall</h3><p>Spamhaus DROP/DROPv6, FireHOL Level 1 and abuse.ch Feodo C2 lists, loaded atomically into nftables sets. Last good copy kept if a feed fails; private ranges can never be blocked.</p></article>
+    <article><h3>Detection</h3><p>Suricata IDS with daily ET Open rules, fail2ban behaviour bans with escalating ban times, ClamAV signatures plus weekly sweep, rkhunter, AIDE integrity checks, and Debian CVE tracking.</p></article>
+    <article><h3>One report</h3><p>Health of every engine and 24-hour threat counts land in the dashboard and the status bar. Critical findings go to the auth log at alert level.</p></article>
+  </div>
+  <figure class="shot"><img src="assets/screens/sec.png" alt="Security center with defense status cards and 24 hour threat activity" loading="lazy"></figure>
+</section>
+
+<section id="new" class="block">
+  <p class="kicker">Built in, ready after install</p>
+  <h2>Install it, and the whole stack is already there.</h2>
+  <p class="sub">One ISO, installed offline. Drivers, defenses, assistant, gateway and voice are all in the image and work after the first boot.</p>
+  <div class="grid three">
+    <article><h3>Multi-GPU model roles</h3><p>The NVIDIA driver and the Vulkan llama.cpp backend ship in the image. One model spreads across mismatched cards in proportion to their memory, and mixture-of-experts layers spill into RAM. A single step sizes brain, helper and embedding models to your hardware and checks each file's hash before admitting it.</p></article>
+    <article><h3>AI Gateway + prompt firewall</h3><p>One OpenAI-compatible endpoint for every app on your network. Each app gets its own key, rate limit and usage log. Injection attempts are flagged or blocked, secrets can't go in, and secrets coming out are redacted.</p></article>
+    <article><h3>MCP for every agent</h3><p>Hermes, Claude Code, opencode, Codex and Gemini get native Bulwark tools: memory, user context, security status and proposing actions. No agent gets an approve button.</p></article>
+    <article><h3>Snapshots and rollback</h3><p>Every approved system change snapshots /etc first. Roll back with one command, while accounts, passwords and keys stay as they are.</p></article>
+    <article><h3>Voice by ElevenLabs</h3><p>Link your ElevenLabs account and talk to your agent from the terminal or the dashboard mic. It answers in the voice you choose. Requests made by voice still need both approvals.</p></article>
+    <article><h3>Never a black screen</h3><p>If the desktop can't start on your GPU, the session steps down by itself: first to an NVIDIA-safe Hyprland, then to a software-rendered console that runs anywhere. You can also pick a mode at the login screen.</p></article>
+    <article><h3>Graphical installer</h3><p>Offline UEFI install with optional full-disk LUKS2. SSH host keys, the module-signing key and config history are generated fresh for each machine.</p></article>
+  </div>
+</section>
+
+<section id="assistant" class="block alt">
+  <p class="kicker">Personal assistant mode</p>
+  <h2>An assistant that knows your work and your life, and keeps them apart.</h2>
+  <p class="sub">Flip one switch and the node becomes your personal and professional assistant. It learns who you are through a setup interview, then keeps growing a private knowledge base from every conversation and, if you opt in, from how you use the system. Nothing leaves the machine.</p>
+  <div class="grid three">
+    <article><h3>Bulwark Memory</h3><p>A local knowledge base (SQLite, full-text search), owner-only on disk. Every memory is tagged personal or professional automatically, based on what you describe and the names, projects and people in your profile. You can always decide the tag yourself.</p></article>
+    <article><h3>Two approvals, every time</h3><p>The assistant can draft and send email, calendar invites and meetings, and run admin commands. Each one needs two approvals with your password: first the request, then the exact draft. Approvals are bound to a SHA-256 of what you saw, so a changed draft can't be sent.</p></article>
+    <article><h3>Bring your own agent</h3><p><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> (MIT, self-improving skills and memory) connects in one command, along with Claude Code, opencode, Codex or Gemini. They all share the Bulwark operator skill and must route outbound actions through the approval broker.</p></article>
+  </div>
+</section>
+
+<section id="companion" class="block">
+  <p class="kicker">Bulwark Companion · Android</p>
+  <h2>Your node in your pocket, behind a tunnel and your fingerprint.</h2>
+  <p class="sub">A native admin and developer app for Android 13+. It connects only through the node's WireGuard admin tunnel, built into the app, and never through a cloud relay. Every privileged action is signed by a hardware-backed key that needs your fingerprint, face or screen lock each time.</p>
+  <div class="phones">
+    <figure><img src="assets/companion/home.jpg" alt="Companion home: live CPU, memory, AI runtime, messages, network and storage" loading="lazy"><figcaption>Live metrics</figcaption></figure>
+    <figure><img src="assets/companion/approve.jpg" alt="An assistant action with its request, hash and history" loading="lazy"><figcaption>Two-stage approvals</figcaption></figure>
+    <figure><img src="assets/companion/terminal.jpg" alt="Full terminal with a CTRL/ESC/arrow key row" loading="lazy"><figcaption>Real PTY terminal</figcaption></figure>
+    <figure><img src="assets/companion/git.jpg" alt="Git repository with changes, commit and history" loading="lazy"><figcaption>Git &amp; files</figcaption></figure>
+    <figure><img src="assets/companion/security.jpg" alt="Security center counters and posture" loading="lazy"><figcaption>Security center</figcaption></figure>
+    <figure><img src="assets/companion/settings.jpg" alt="Companion settings with the approval key fingerprint" loading="lazy"><figcaption>Hardware approval key</figcaption></figure>
+  </div>
+  <div class="grid three">
+    <article><h3>Approve from anywhere</h3><p>The phone shows the exact request or draft, re-hashes it itself, and signs its approval with a hardware-protected key. The node verifies every signature independently and takes a snapshot before any privileged change runs.</p></article>
+    <article><h3>Admin</h3><p>Services (user scope directly, system scope as approval-gated actions), the live journal with follow and priority filters, models and GPUs, network and firewall, the security center, and a push alert when something needs you.</p></article>
+    <article><h3>Developer</h3><p>A full terminal with a CTRL/ESC/TAB/arrow key row, a file browser and editor confined to your home with conflict-safe saves, and git: diff, stage, commit, pull and push. Plus the assistant, by voice if you like.</p></article>
+  </div>
+</section>
+
+<section class="block">
+  <p class="kicker">Operations</p>
+  <h2>A server you can actually run.</h2>
+  <div class="grid three">
+    <article><h3>Network control</h3><p>Interfaces, routes, DNS and listeners at a glance. Open or close ports, admit admin networks, and spin up a WireGuard admin VPN with per-device configs.</p></article>
+    <article><h3>Control center</h3><p>A full-screen control center for network, services, containers, disks and SMART health, logs, updates, models and agents. Built for a console or an SSH session.</p></article>
+    <article><h3>Cockpit</h3><p>A web console for headless fleets, with networking, storage and Podman pages. Off by default; when on, it's reachable only through the tunnel.</p></article>
+  </div>
+  <p class="tools">Pre-loaded toolkit: nmap · tcpdump · mtr · iperf3 · ethtool · nethogs · iftop · bmon · dig · lnav · ncdu · smartctl · nvme-cli · LVM · mdadm · restic · tmux · btop · nvtop · podman-compose</p>
+</section>
+
+<section id="look" class="block alt">
+  <p class="kicker">The look</p>
+  <h2>A boot you remember. Familiar type. 16 original wallpapers.</h2>
+  <p class="sub">The console uses the same type as Linux Mint: Ubuntu for the interface and DejaVu Sans Mono for terminals. It ships a collection of original, procedurally generated wallpapers: cityscapes, tech art, abstract and nature. Cycle them with a keystroke, or pick one from the gallery.</p>
+  <figure class="bootvid">
+    <video src="assets/boot.mp4" poster="assets/boot-poster.jpg" autoplay muted loop playsinline aria-label="Bulwark OS boot animation"></video>
+    <figcaption>The boot sequence: the shield forges itself, the neural core ignites, and the node comes online.</figcaption>
+  </figure>
+  <div class="fonts"><div><b>Ubuntu</b>interface, menus, bar, notifications</div><div class="m"><b>DejaVu Sans Mono</b>terminal and code</div></div>
+  <div class="gallery">
+      <figure><img src="assets/wallpapers/rampart.jpg" alt="Rampart wallpaper" loading="lazy"><figcaption>Rampart<span>Bulwark</span></figcaption></figure>
+      <figure><img src="assets/wallpapers/city-dusk.jpg" alt="City at Dusk wallpaper" loading="lazy"><figcaption>City at Dusk<span>City</span></figcaption></figure>
+      <figure><img src="assets/wallpapers/harbor-night.jpg" alt="Harbor Night wallpaper" loading="lazy"><figcaption>Harbor Night<span>City</span></figcaption></figure>
+      <figure><img src="assets/wallpapers/neon-grid.jpg" alt="Neon Grid wallpaper" loading="lazy"><figcaption>Neon Grid<span>City</span></figcaption></figure>
+      <figure><img src="assets/wallpapers/metro-lines.jpg" alt="Metro Lines wallpaper" loading="lazy"><figcaption>Metro Lines<span>City</span></figcaption></figure>
+      <figure><img src="assets/wallpapers/iso-district.jpg" alt="Isometric District wallpaper" loading="lazy"><figcaption>Isometric District<span>City</span></figcaption></figure>
+      <figure><img src="assets/wallpapers/circuit-board.jpg" alt="Circuit Board wallpaper" loading="lazy"><figcaption>Circuit Board<span>Tech</span></figcaption></figure>
+      <figure><img src="assets/wallpapers/neural-lattice.jpg" alt="Neural Lattice wallpaper" loading="lazy"><figcaption>Neural Lattice<span>Tech</span></figcaption></figure>
+      <figure><img src="assets/wallpapers/data-stream.jpg" alt="Data Stream wallpaper" loading="lazy"><figcaption>Data Stream<span>Tech</span></figcaption></figure>
+      <figure><img src="assets/wallpapers/hex-bastion.jpg" alt="Hex Bastion wallpaper" loading="lazy"><figcaption>Hex Bastion<span>Tech</span></figcaption></figure>
+      <figure><img src="assets/wallpapers/topographic.jpg" alt="Topographic wallpaper" loading="lazy"><figcaption>Topographic<span>Abstract</span></figcaption></figure>
+      <figure><img src="assets/wallpapers/aurora-peaks.jpg" alt="Aurora Peaks wallpaper" loading="lazy"><figcaption>Aurora Peaks<span>Nature</span></figcaption></figure>
+      <figure><img src="assets/wallpapers/ember-dunes.jpg" alt="Ember Dunes wallpaper" loading="lazy"><figcaption>Ember Dunes<span>Nature</span></figcaption></figure>
+  </div>
+</section>
+
+<section id="tiers" class="block">
+  <p class="kicker">One OS, every scale</p>
+  <h2>From a closet to a data center.</h2>
+  <div class="tiers">
+    <div class="tier"><h3>Nano</h3><p class="hw">CPU · 8–16 GB RAM</p><p>Private assistants, home labs and edge kiosks. 1–8B models, quantized.</p></div>
+    <div class="tier"><h3>Edge</h3><p class="hw">1 consumer GPU · 12–24 GB VRAM</p><p>Teams and small offices. 8–32B models, RAG and voice.</p></div>
+    <div class="tier hl"><h3>Pro</h3><p class="hw">2–4 GPUs · 48–192 GB VRAM</p><p>Departments and regulated workloads. 70B-class models, multi-tenant gateway.</p></div>
+    <div class="tier"><h3>Enterprise</h3><p class="hw">Multi-node GPU fleet</p><p>Confidential computing, fleet policy, compliance profiles, air-gapped operation.</p></div>
+  </div>
+</section>
+
+<section id="roadmap" class="block alt">
+  <p class="kicker">Roadmap</p>
+  <h2>Where it is going.</h2>
+  <div class="road">
+    <div class="stage now"><span class="tag">Shipped · 0.1 Rampart</span><p>Live ISO + offline installer · multi-GPU model roles · AI gateway · MCP · snapshots · ElevenLabs voice · Bulwark Command home dashboard · daily-updated Security Center · brand and boot splash · operator console · Mint-style fonts · 16 wallpapers · animated boot · personal assistant mode with two-approval actions · kernel and network hardening · model registry · sealed llama.cpp · network and server admin · AI connect</p></div>
+    <div class="stage"><span class="tag">Next · 0.2 Keep</span><p>Installer with tier detection · TPM2-sealed LUKS · Secure Boot and signed UKI · snapshot rollback · live theme engine</p></div>
+    <div class="stage"><span class="tag">Planned · 0.3 Garrison</span><p>GPU stacks · vLLM · Bulwark Gateway · prompt firewall · hash-chained audit ledger · signed models and AI-BOM · app catalog · approval-gated MCP tools for agents</p></div>
+    <div class="stage"><span class="tag">Planned · 0.4 Citadel</span><p>Fleet management over WireGuard mesh · observability · IDS and decoys · SEV-SNP/TDX · CIS / STIG / HIPAA profiles · air-gap bundles</p></div>
+  </div>
+</section>
+
+<section class="block final">
+  <h2>Bulwark OS is in private alpha.</h2>
+  <p class="sub">The 0.1 "Rampart" image is being tested on real hardware. This page is an overview of the project; the source is not public.</p>
+</section>
+
+</main>
+
+<footer>
+  <img src="assets/bulwark.svg" alt="" width="22" height="22">
+  <p>Bulwark OS · Source is private · An independent project, not affiliated with Omarchy, Hyprland, Linux Mint, Canonical or Debian. Ubuntu Font under the Ubuntu Font Licence.</p>
+</footer>
+</body>
+</html>
